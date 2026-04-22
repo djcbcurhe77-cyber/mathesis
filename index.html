@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>마테시스 학원 브랜딩 보드 (A4 인쇄용)</title>
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+    <style>
+        :root {
+            --bg-body: #E5E5E7;
+            --bg-card: #FFFFFF;
+            --text-title: #1D1D1F;
+            --text-body: #333336;
+            --accent-blue: #0066CC;
+            --accent-gradient: linear-gradient(135deg, #0066CC 0%, #00C6FF 100%);
+            --hakjjong-gradient: linear-gradient(135deg, #FF512F 0%, #DD2476 100%);
+            --border-radius: 14px;
+            --card-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+        }
+
+        /* 전체 박스 사이즈 기준 통일 (잘림 방지) */
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Pretendard', -apple-system, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-body);
+            line-height: 1.4; /* 줄간격 미세 축소 */
+            margin: 0;
+            padding: 20px 0;
+            font-size: 13px; /* A4 꽉 차도록 폰트 미세 축소 */
+        }
+
+        /* A4 Page Setup */
+        .page {
+            width: 210mm;
+            height: 296mm;
+            background: #FFFFFF;
+            margin: 0 auto 20px auto;
+            padding: 10mm 15mm; /* 상하 여백 살짝 줄임 */
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden; /* 바깥으로 나가는 것 방지 */
+        }
+
+        @page {
+            size: A4;
+            margin: 0;
+        }
+
+        @media print {
+            body { background: white; padding: 0; margin: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .page { box-shadow: none; margin: 0; width: 210mm; height: 297mm; page-break-after: always; padding: 10mm 15mm; }
+        }
+
+        /* Hero Section */
+        .hero { text-align: center; margin-bottom: 12px; }
+        .hero-badge { display: inline-block; background: #E8F2FF; color: var(--accent-blue); font-weight: 700; font-size: 0.85em; padding: 5px 14px; border-radius: 30px; margin-bottom: 8px; }
+        .hero h1 { font-size: 2.6em; font-weight: 800; color: var(--text-title); margin: 0 0 5px 0; letter-spacing: -1px; }
+        .hero p { font-size: 1.05em; color: var(--text-body); margin: 0; font-weight: 600; }
+
+        /* Grid System */
+        .bento-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 10px; } /* 간격 12px -> 10px 축소 */
+        .g-6 { grid-column: span 6; }
+        .g-12 { grid-column: span 12; }
+        .g-7 { grid-column: span 7; }
+        .g-5 { grid-column: span 5; }
+
+        /* Card Styles */
+        .card { background: var(--bg-card); border-radius: var(--border-radius); padding: 14px; border: 1px solid #E5E5E7; box-shadow: var(--card-shadow); }
+        .card-title { font-size: 1.2em; font-weight: 700; color: var(--text-title); margin-top: 0; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+        .card-title .icon { font-size: 1.1em; }
+
+        /* List Styles */
+        ul.clean-list { list-style: none; padding: 0; margin: 0; }
+        ul.clean-list li { position: relative; padding-left: 12px; margin-bottom: 4px; }
+        ul.clean-list li::before { content: ''; position: absolute; left: 0; top: 7px; width: 4px; height: 4px; background: var(--accent-blue); border-radius: 50%; }
+
+        /* Highlight Elements */
+        .info-box { background: #F5F5F7; padding: 8px 12px; border-radius: 10px; margin-top: 8px; }
+        .tag-wrap { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+        .tag { background: #F2F2F7; color: var(--text-title); padding: 4px 10px; border-radius: 15px; font-size: 0.8em; font-weight: 600; }
+
+        /* AI & Hakjjong Cards */
+        .card-ai { background: #111; color: #fff; border: none; }
+        .card-ai .card-title { color: #fff; }
+        .card-ai ul.clean-list li::before { background: #00C6FF; }
+        
+        .card-hakjjong { border: 2px solid transparent; background: linear-gradient(white, white) padding-box, var(--hakjjong-gradient) border-box; }
+        .step-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 10px; }
+        .step-item { display: flex; align-items: flex-start; gap: 8px; background: #F9F9FB; padding: 6px 8px; border-radius: 8px; font-size: 0.85em; }
+        .step-num { background: #FF512F; color: #fff; width: 16px; height: 16px; display: flex; align-items: center; justify-content: center; border-radius: 50%; font-weight: bold; font-size: 0.7em; flex-shrink: 0; margin-top: 2px; }
+
+        /* Table */
+        .modern-table { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 0.9em; }
+        .modern-table th, .modern-table td { padding: 8px 10px; border-bottom: 1px solid #E5E5E7; text-align: left; }
+        .modern-table th { color: var(--text-title); font-weight: 700; background: #F9F9FB; border-radius: 6px 6px 0 0; }
+
+        /* Quotes */
+        .quote-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+        .quote-card { background: #F5F5F7; padding: 10px; border-radius: 10px; font-weight: 600; color: var(--text-title); text-align: center; font-size: 0.85em; display: flex; align-items: center; justify-content: center; word-break: keep-all;}
+
+        /* Footer */
+        .footer { background: var(--text-title); color: #fff; padding: 16px 20px; border-radius: var(--border-radius); display: flex; justify-content: space-between; align-items: center; margin-top: auto; }
+        .footer p { margin: 2px 0; color: #A1A1A6; font-size: 0.85em; }
+        .footer strong { color: #fff; }
+    </style>
+</head>
+<body>
+
+    <div class="page">
+        <div>
+            <div class="hero">
+                <div class="hero-badge">대구 장기동 30년 전통 수학·과학 전문학원</div>
+                <h1>MATHESIS</h1>
+                <p>"MATHESIS, THE BEST MATH ACADEMY EVER"</p>
+            </div>
+
+            <div class="bento-grid">
+                <div class="card g-7">
+                    <h2 class="card-title"><span class="icon">📍</span> 마테시스 아이덴티티</h2>
+                    <ul class="clean-list">
+                        <li><strong>학원명/브랜딩:</strong> 마테시스 (MATHESIS) / 김사부 마테시스</li>
+                        <li><strong>위치:</strong> 대구광역시 달서구 장기동</li>
+                        <li><strong>전통:</strong> 장기동을 대표하는 30년 전통의 내공</li>
+                        <li><strong>전문 과목:</strong> 수학·과학 전문학원</li>
+                    </ul>
+                    <div class="info-box" style="background:#E8F2FF; color:var(--accent-blue); font-weight:700; font-size:0.95em;">
+                        슬로건: "입시의 정점, 수학 / 수학은 마테시스"
+                    </div>
+                </div>
+
+                <div class="card g-5">
+                    <h2 class="card-title"><span class="icon">🎯</span> 핵심 타겟 및 대상</h2>
+                    <p style="margin:0 0 6px 0;"><strong>대상:</strong> 초·중·고 전체</p>
+                    <div class="info-box" style="margin-top:0; padding:6px 12px;">
+                        <strong>집중 코어 타겟:</strong> <span style="font-size: 1.1em; font-weight: 700; color: var(--accent-blue);">중3 ~ 고2</span>
+                    </div>
+                    <p style="margin:8px 0 4px 0; font-size:0.9em;"><strong>주요 집중 학교:</strong></p>
+                    <div class="tag-wrap">
+                        <span class="tag">대건고</span><span class="tag">원화여고</span><span class="tag">효성여고</span>
+                        <span class="tag">경화여고</span><span class="tag" style="background:transparent; border:1px solid #ccc;">달성고</span><span class="tag" style="background:transparent; border:1px solid #ccc;">송현여고</span>
+                    </div>
+                </div>
+
+                <div class="card g-12" style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                    <div>
+                        <h2 class="card-title"><span class="icon">👨‍🏫</span> 김사부 원장 직강 & 관리</h2>
+                        <ul class="clean-list">
+                            <li>원장 <strong>직접 강의 동영상</strong> 제작</li>
+                            <li>원장 <strong>직접 해설지</strong> 꼼꼼한 검수</li>
+                            <li>원장 <strong>직접 테스트지</strong> 출제 및 제작</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h2 class="card-title"><span class="icon">🕒</span> 효율적인 수업 시간표</h2>
+                        <ul class="clean-list">
+                            <li><strong>학기 중 (주 3회):</strong> 월·목/수 또는 화·금/수</li>
+                            <li><strong>겨울방학 (주 4회):</strong> 월·화·목·금 집중 학습</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card g-12">
+                    <h2 class="card-title"><span class="icon">📚</span> 독보적인 커리큘럼 및 교재</h2>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <div>
+                            <strong>📘 교재 라인업</strong>
+                            <ul class="clean-list" style="margin-top: 6px;">
+                                <li><strong>기본:</strong> 개념원리, RPM</li>
+                                <li><strong>심화:</strong> 쎈, 고쟁이, 모의기출, 자이스토리, 신경향문제</li>
+                                <li><strong>자체제작:</strong> 마테시스 전용 강의 동영상 (개념+서술형)</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <strong>🎯 수업 구성 특징</strong>
+                            <ul class="clean-list" style="margin-top: 6px;">
+                                <li>정규(개념) + 서술형 + 선행 진도 완벽 조화</li>
+                                <li>수준별·진도별 반 세분화를 통한 1:1 맞춤 교육</li>
+                                <li>수행평가 연습 (매주 화요일 집중 대비)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card g-12">
+                    <h2 class="card-title"><span class="icon">🏫</span> 주요 학교별 내신 분석 (설명회 자료 기반)</h2>
+                    <table class="modern-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 18%;">학교명</th>
+                                <th>출제 특징 및 마테시스 학습 방향</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>원화여고</strong></td>
+                                <td>개념 융합 및 논리 추론 중심. <strong>서술형 배점이 높으므로</strong> 철저한 대비 필수</td>
+                            </tr>
+                            <tr>
+                                <td><strong>경화여고</strong></td>
+                                <td>단계적 사고력 확장 요구. <strong>조건 및 그래프 해석 중심</strong>의 문항 집중 훈련</td>
+                            </tr>
+                            <tr>
+                                <td><strong>효성여고</strong></td>
+                                <td>기본 계산부터 <strong>고난도 수능형 사고력까지</strong> 넓은 스펙트럼 완벽 대비</td>
+                            </tr>
+                            <tr>
+                                <td><strong>대건고</strong></td>
+                                <td>단계적 논리력 평가. <strong>수능형 문제 포함 비율이 높아</strong> 기출 변형 중심 학습</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div style="text-align: center; color: #999; font-size: 0.8em; margin-top: auto; padding-top: 10px;">- 1 -</div>
+    </div>
+
+
+    <div class="page">
+        <div>
+            <div style="margin-bottom: 12px;">
+                <h1 style="font-size: 1.8em; color: var(--text-title); margin: 0;">미래를 앞서가는 마테시스</h1>
+                <p style="color: var(--accent-blue); font-weight: 600; margin: 4px 0 0 0; font-size: 0.95em;">성적은 기본, 세특이 승부를 가르는 시대에 완벽히 대비합니다.</p>
+            </div>
+
+            <div class="bento-grid">
+                <div class="card card-ai g-12">
+                    <h2 class="card-title"><span class="icon">🤖</span> Mathesis AI Lab <span style="font-size:0.6em; background:#333; padding:3px 8px; border-radius:12px; margin-left:10px; font-weight:normal;">2026 신규 도입</span></h2>
+                    <p style="margin: 0 0 10px 0; color:#ccc; font-size:0.9em;">학교 지필평가 기출을 AI가 분석하고, 사부가 최종 검수·교정하는 최첨단 해설 시스템</p>
+                    
+                    <div style="background: rgba(255,255,255,0.1); padding: 10px 14px; border-radius: 10px; display: grid; grid-template-columns: 1fr 2fr; gap: 15px; align-items: center;">
+                        <div>
+                            <strong style="color:#fff; display:block; font-size:0.9em;">제작 대상 학교</strong>
+                            <div class="tag-wrap" style="margin-top:5px;">
+                                <span class="tag" style="background:#333; color:#fff;">대건고</span><span class="tag" style="background:#333; color:#fff;">원화여고</span>
+                                <span class="tag" style="background:#333; color:#fff;">효성여고</span><span class="tag" style="background:#333; color:#fff;">경화여고</span>
+                            </div>
+                        </div>
+                        <div>
+                            <ul class="clean-list" style="font-size:0.9em;">
+                                <li style="color:#ddd;"><strong>해설지 구성:</strong> 문제 유형 태그 + 단계별 풀이 + 정답</li>
+                                <li style="color:#ddd;">상세한 분석 리포트 함께 제작 및 제공</li>
+                                <li style="color:#ddd;">지필평가뿐 아니라 <strong>활동지 해설지</strong>까지 완벽 지원</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card card-hakjjong g-12">
+                    <h2 class="card-title" style="color: #FF512F; margin-bottom: 6px;"><span class="icon">🎓</span> 학쫑프로 (HAKZZONG) 기반 생기부 관리</h2>
+                    <p style="margin-top:0; font-size: 0.9em;">수학·과학은 물론 <strong>전 과목 세특 관리</strong>까지. 세특 부담을 줄여 수능·내신 학습 시간을 획기적으로 확보합니다.</p>
+                    
+                    <div class="step-grid">
+                        <div class="step-item"><div class="step-num">1</div><div><strong>계열선택검사:</strong> 진로 및 계열 적합도 정밀 진단</div></div>
+                        <div class="step-item"><div class="step-num">2</div><div><strong>AI 세특 진단:</strong> 입학사정관 기준 세특 수준 점검</div></div>
+                        <div class="step-item"><div class="step-num">3</div><div><strong>지원 대학 진단:</strong> 성적·세특 기반 학과 적합성 분석</div></div>
+                        <div class="step-item"><div class="step-num">4</div><div><strong>맞춤형 주제 설계:</strong> 계열·과목 특화 탐구 주제 제안</div></div>
+                        <div class="step-item"><div class="step-num">5</div><div><strong>탐구 과제 가이드:</strong> AI 자료 추천 및 보고서 작성 지원</div></div>
+                        <div class="step-item"><div class="step-num">6</div><div><strong>AI 피드백:</strong> 완성도 높은 탐구 보고서 자동 첨삭</div></div>
+                    </div>
+                </div>
+
+                <div class="card g-6">
+                    <h2 class="card-title"><span class="icon">📊</span> 철저한 학습 관리</h2>
+                    <ul class="clean-list">
+                        <li>원장 직접 제작 <strong>주간 테스트</strong> 진행</li>
+                        <li>미통과자 <strong>재시 및 보강(주말)</strong> 철저 관리</li>
+                        <li>매주 <strong>주간 학습 현황 보고서</strong> 학부모 전송</li>
+                        <li>학원 내부 카페를 통한 상시 복습 지원</li>
+                    </ul>
+                </div>
+
+                <div class="card g-6">
+                    <h2 class="card-title"><span class="icon">📅</span> 주요 연간 이벤트</h2>
+                    <div class="info-box" style="margin-top:0; height:calc(100% - 35px);">
+                        <strong>국영수 연합 입시 설명회</strong>
+                        <p style="margin:6px 0; font-size:0.9em;">약 4년째 매년 성황리에 개최되는 마테시스의 핵심 입시 정보 공유의 장</p>
+                        <ul class="clean-list">
+                            <li><strong>최근 실적:</strong> 2025년 10월 (18, 22, 26일 진행)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card g-12">
+                    <h2 class="card-title"><span class="icon">🔑</span> 마테시스의 약속 (Core Message)</h2>
+                    <div class="quote-grid">
+                        <div class="quote-card">"입시의 정점, 수학"</div>
+                        <div class="quote-card">"수학은 마테시스"</div>
+                        <div class="quote-card">"대입 수학은 마테시스가 잘합니다"</div>
+                        <div class="quote-card">"성적은 기본, 세특이 승부를 가르는 시대"</div>
+                        <div class="quote-card" style="grid-column: span 2;">"장기동을 대표하는 학쫑프로 기반 대입 컨설팅"</div>
+                        <div class="quote-card" style="grid-column: span 3; background:#E8F2FF; color:var(--accent-blue);">"모든 학생의 탐구 방향과 과제, 세부기록까지 1:1 맞춤 관리"</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div>
+            <div class="footer">
+                <div>
+                    <h2 style="margin: 0 0 4px 0; font-size: 1.3em;">MATHESIS ACADEMY</h2>
+                    <p style="color:#ddd;">📍 대구광역시 달서구 장기동 30년 전통</p>
+                </div>
+                <div style="text-align: right;">
+                    <p><strong>📞 전화:</strong> 053-523-4420 / 010-5780-4420</p>
+                    <p><strong>💬 카카오톡:</strong> mahthesis11</p>
+                    <p><strong>🌐 블로그:</strong> blog.naver.com/mathesis11 &nbsp;|&nbsp; <strong>카페:</strong> cafe.naver.com/mathesisthebest</p>
+                </div>
+            </div>
+            <div style="text-align: center; color: #999; font-size: 0.8em; margin-top: 10px;">- 2 -</div>
+        </div>
+    </div>
+
+</body>
+</html>
